@@ -13,6 +13,13 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: "http://airflow-apiserver:8080/execution/"
     AIRFLOW__API_AUTH__JWT_SECRET: "${AIRFLOW_JWT_SECRET}"
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # HRMS -- single-tenant fallback (used by backward-compat module-level
+    # functions in hrms_api.py).  For multi-tenant deployments set the
+    # Airflow Variable "tenant_registry" instead; per-tenant base_url and
+    # api_key in that Variable take precedence over these env vars.
+    HRMS_API_BASE_URL: "${HRMS_API_BASE_URL:-http://host.docker.internal:3000}"
+    SCHEDULER_API_KEY: "${SCHEDULER_API_KEY:-dev-scheduler-secret-key-change-in-production}"
+    HRMS_API_VERSION: "${HRMS_API_VERSION:-v1}"
   volumes:
     - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
